@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private recovery profile and onboarding configuration for a Nasha Mukt user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "User display name." },
+        "email": { "type": "string", "description": "Primary Google account email." },
+        "contactPhone": { "type": "string", "description": "Optional Indian phone number (+91)." },
+        "recoveryEmail": { "type": "string", "description": "Optional alternate recovery email." },
+        "buddyName": { "type": "string", "description": "Optional trusted family/friend Sathi name." },
+        "buddyPhone": { "type": "string", "description": "Optional trusted family/friend Sathi phone number." },
+        "stateCode": { "type": "string", "description": "Selected Indian state or union territory." },
+        "languageCode": {
+          "type": "string",
+          "enum": ["en", "hi", "bn", "ta", "te", "mr", "gu", "kn", "ml", "pa"],
+          "description": "Preferred offline UI language code."
+        },
+        "onboardingCompleted": { "type": "boolean", "description": "Whether initial recovery questionnaire is complete." },
+        "tobaccoTypes": { "type": "array", "description": "Selected smoking/smokeless tobacco types (max 6)." },
+        "dailyUnits": { "type": "integer", "description": "Average daily cigarettes, bidis, or pouches." },
+        "dailySpendInr": { "type": "integer", "description": "Approximate daily tobacco spend in INR." },
+        "yearsUsed": { "type": "integer", "description": "Total years of tobacco use." },
+        "triggers": { "type": "array", "description": "Top personal craving triggers (max 10)." },
+        "motivation": { "type": "string", "description": "Primary motivation statement for quitting." },
+        "quitStartMillis": { "type": "integer", "description": "Epoch milliseconds when current quit streak began." },
+        "longestStreakDays": { "type": "integer", "description": "Best recorded tobacco-free streak in days." },
+        "totalResets": { "type": "integer", "description": "Number of times streak was reset." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "email",
+        "contactPhone",
+        "recoveryEmail",
+        "stateCode",
+        "languageCode",
+        "onboardingCompleted",
+        "tobaccoTypes",
+        "dailyUnits",
+        "dailySpendInr",
+        "yearsUsed",
+        "triggers",
+        "motivation",
+        "quitStartMillis",
+        "longestStreakDays",
+        "totalResets",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CravingLog": {
+      "title": "CravingLog",
+      "description": "Single recorded tobacco craving event and outcome.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "intensity": { "type": "integer", "description": "Urge intensity from 1 to 10." },
+        "tobaccoType": { "type": "string", "description": "Type of tobacco craved." },
+        "trigger": { "type": "string", "description": "Situation or emotion triggering the urge." },
+        "copingAction": { "type": "string", "description": "Coping tool or Ayurvedic remedy used." },
+        "resisted": { "type": "boolean", "description": "True if user overcame the craving." },
+        "note": { "type": "string", "description": "Optional brief reflection note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "intensity",
+        "tobaccoType",
+        "trigger",
+        "copingAction",
+        "resisted",
+        "note",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavingsGoal": {
+      "title": "SavingsGoal",
+      "description": "Custom INR financial goal funded by quitting tobacco.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "title": { "type": "string", "description": "Goal name." },
+        "targetAmountInr": { "type": "integer", "description": "Target rupee amount." },
+        "iconKey": { "type": "string", "description": "Visual icon identifier." },
+        "achieved": { "type": "boolean", "description": "Whether the savings target has been reached." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "title",
+        "targetAmountInr",
+        "iconKey",
+        "achieved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyCheckIn": {
+      "title": "DailyCheckIn",
+      "description": "Daily tobacco-free pledge and wellness check-in record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "dateKey": { "type": "string", "description": "ISO date key YYYY-MM-DD." },
+        "tobaccoFree": { "type": "boolean", "description": "Whether user stayed tobacco-free this day." },
+        "mood": { "type": "integer", "description": "Mood rating 1 to 5." },
+        "energy": { "type": "integer", "description": "Energy rating 1 to 5." },
+        "pranayamaDone": { "type": "boolean", "description": "Whether user completed daily pranayama/breathing." },
+        "peakTrigger": { "type": "string", "description": "Optional strongest trigger noticed today." },
+        "note": { "type": "string", "description": "Optional daily reflection note." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "dateKey",
+        "tobaccoFree",
+        "mood",
+        "energy",
+        "pranayamaDone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TriggerPlan": {
+      "title": "TriggerPlan",
+      "description": "Personal If-Then relapse prevention plan mapping a craving trigger to a concrete coping response.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "trigger": { "type": "string", "description": "Trigger code or label." },
+        "copingAction": { "type": "string", "description": "Preferred coping action code." },
+        "thenPlan": { "type": "string", "description": "Custom actionable If-Then response statement." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp written via FieldValue.serverTimestamp()." }
+      },
+      "required": [
+        "userId",
+        "trigger",
+        "copingAction",
+        "thenPlan",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User-private recovery profile and onboarding configuration."
+    },
+    "/users/{userId}/cravings/{cravingId}": {
+      "schema": { "$ref": "#/entities/CravingLog" },
+      "description": "User-private tobacco craving log entries."
+    },
+    "/users/{userId}/goals/{goalId}": {
+      "schema": { "$ref": "#/entities/SavingsGoal" },
+      "description": "User-private INR savings goals."
+    },
+    "/users/{userId}/checkins/{checkinId}": {
+      "schema": { "$ref": "#/entities/DailyCheckIn" },
+      "description": "User-private daily recovery check-ins."
+    },
+    "/users/{userId}/plans/{planId}": {
+      "schema": { "$ref": "#/entities/TriggerPlan" },
+      "description": "User-private If-Then relapse prevention trigger plans."
+    }
+  }
+}

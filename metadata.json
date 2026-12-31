@@ -1,0 +1,6 @@
+{
+  "name": "Nasha Mukt",
+  "description": "Indian tobacco-cessation and recovery companion with earthy traditional motifs, 10 Indian languages, daily streaks, financial savings, 3D recovery charts, animated organ healing, Ayurveda, yoga videos, and Quitline IVR helplines.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
